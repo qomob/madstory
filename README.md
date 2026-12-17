@@ -1,4 +1,4 @@
-# MadStory: 电影级影视分镜设计引擎 v3.8.0
+# MadStory — 把一句话想法变成电影级分镜提示词
 
 **中文** | [English](README_EN.md)
 
@@ -7,119 +7,46 @@
 
 ![MadStory Cover](assets/social-preview.png)
 
-**MadStory** 是一款面向多模态 AI 视频与图像创作的电影级影视分镜设计 Skill。它通过分层加载规则与 8 阶段专业导演推导流程（Phase 0–7 含 Phase 3.5 表演调度），将模糊的创意构思逐步转化为包含构图、运镜、光影、表演调度、声音设计与负向约束的完整分镜提示词。
+**只要说一句你想拍的画面，MadStory 会像专业导演一样一步步帮你补齐构图、运镜、光影和声音，直接输出能粘进即梦 Seedance / Seedream 的完整分镜提示词。** 专为影视视频与图片创作打造，原生适配 Seedance 2.5（默认）/ 2.0 与 Seedream 4.x–5.0 Pro（也提供 Runway / Kling / Sora 的兼容起点提示词）。
 
-- **原生视频引擎**: Seedance 2.5（默认基准）/ Seedance 2.0（成本降级备选）
-- **原生图像引擎**: Seedream 4.0 / 4.5 / 5.0 Lite / 5.0 Pro
-- **兼容参考输出**: Runway / Kling / Sora（核心参数与语法需用户按目标平台自行适配）
-- **官方网站**: [madstory.ai](https://madstory.ai/) · **ClawHub**: [qomob/mad-story](https://clawhub.ai/qomob/mad-story)
-
----
-
-## 核心特性与设计边界
-
-| 维度 | 常规分镜提示词 | MadStory v3.8.0 |
-|------|----------------|-----------------|
-| **专业工作流** | 单轮模板拼接 | 导演级 8 阶段推导：表演调度（Blocking/Eyeline）+ 剪辑理论 + 声音三分法 |
-| **知识诚实** | 模糊承诺全能 | 明确标注 `[模型可执行]` 与 `[导演参考]`，区分模型能力与创作参考 |
-| **双版本策略** | 单一规则假设 | 锁定 Seedance 2.5（默认）与 2.0（降级）参数边界，支持 11 种创作模式 |
-| **缺陷反馈回路** | 静态一次性输出 | 内置 `DEFECT_LOG` 按模式累积生成缺陷，持续增强 `NEGATIVE_PROMPT` 与 `KNOWN_RISKS` |
-| **分层按需加载** | 全量塞入上下文 | Layer 0（[SKILL.md](SKILL.md)）常驻，Layer 1/2 按触发条件按需读取 |
-
-> v3.8.0 重点包含 Seedance 2.5 双版本策略、新增 Mode 9 智能编辑与 Mode 10 白模预演、4 段式主公式与 7 项专项公式。完整历史变更见 [CHANGELOG.md](CHANGELOG.md)。
+- **想做广告或带货视频**：自动按商品展示、口播探店或品牌短片逻辑拆镜头，提醒保护商品标签与人脸一致。
+- **想拍多镜头故事或 AI 短剧**：从角色设定、跨镜头连贯到台词音效一次梳理清楚，减少“画风乱跳”。
+- **想改已有视频或出分镜图**：支持视频局部消除/换景/BGM 分离、Maya/Blender 白模预演，以及直接出图提示词。
 
 ---
 
-## 11 种创作模式
+## 30 秒上手
 
-| # | 模式 | 适用场景 | 输入方式 | 核心约束 |
-|---|------|---------|---------|----------|
-| 0 | **电影创意探索** | 概念开发、风格实验 | Text-to-Video | Generate-and-Filter + Tournament 评分筛选 |
-| 1 | **电商产品** | 商品详情页、主图动效 | Image-to-Video | 产品几何不变形、标签可读 |
-| 2 | **UGC 原生广告** | 信息流投放、口播种草 | Reference-to-Video | 人脸一致、手势自然 |
-| 3 | **电影感品牌短片** | 品牌故事片、发布预告 | Text / Image | 镜头意图明确、灯光有逻辑 |
-| 4 | **多镜头叙事** | 完整叙事弧线、超长叙事 | Reference-to-Video | 跨镜头一致，2.5 支持超长 180s / 延长 60s / 无缝转场 |
-| 5 | **一镜到底** | 产品体验、空间巡游 | Image 序列（2–10 张） | 空间连续，2.5 支持 30s 长一镜 |
-| 6 | **爆款复刻** | 灵感翻拍、竞品复刻 | Reference + Image | 风格还原、主体替换、绿幕/BGM 分离 |
-| 7 | **Agent 模式** | 零基础一句出片 | Text-to-Video | 自动意图解析与路由规划 |
-| 8 | **短剧创作** | AI 短剧、漫剧、小说改编 | Reference + Script | Stage A–H 主线 + Phase 子流程、多人参考与多语种 |
-| 9 | **智能编辑** ⭐ | 局部消除/替换/视角修改/BGM 分离 | Video（已有） | 精准定位防误伤、明确保留不变要素 |
-| 10 | **白模预演** ⭐ | Maya/Blender 白模渲染、分镜预演 | Video（白模）+ Image | 镜头/空间/走位精准，支持粗/细颗粒度 |
+### 第一步：装到你的 AI 助手里
 
-> ⭐ 为 Seedance 2.5 专属模式，降级使用 Seedance 2.0 时不可用。详见 [modes_detail.md](references/modes_detail.md)。
-
----
-
-## 分镜推导流程（Phase 0–7 + 3.5）
-
-| Phase | 内容 | 核心产出 |
-|-------|------|----------|
-| **Phase 0** | 模式选择与意图澄清 | Mode 确认 + 输入策略 + 时长充分性评估 |
-| **Phase 1** | 核心创意锁定 | Subject + Action |
-| **Phase 2** | 时间轴与节奏 | Timeline + 关键帧 + 剪辑策略（L-Cut / J-Cut / Match Cut 等） |
-| **Phase 3** | 视觉构图 | Composition + 画幅 |
-| **Phase 3.5** | 表演与调度 | 走位（Blocking）、视线匹配、反应镜头、潜台词（含可执行性标注） |
-| **Phase 4** | 镜头运动 | Camera + Motion Strength（Phase 3.5 后需确认再进入） |
-| **Phase 5** | 光影与质感 | Lighting + 风格预设 |
-| **Phase 6** | 声音设计 | Sound + BGM（Diegetic / Non-Diegetic / Trans-diegetic） |
-| **Phase 7** | 最终合成与输出 | 4 段式提示词 + `ENGINE_VERSION` + `NEGATIVE_PROMPT` + `TIMESTAMP_CONTROL` + `KNOWN_RISKS` + `DEFECT_LOG` 模板 |
-
-> 推导细节见 [phases_detail.md](references/phases_detail.md) 与 [pre_flight_checklist.md](references/pre_flight_checklist.md)。
-
----
-
-## 安装与快速开始
-
-### 1. 获取并安装 Skill
-
-从仓库克隆到你的 Agent Skills 目录（例如 `~/.agents/skills/mad-story`）：
+- **方式 A（非开发者最省事）**：点击仓库右上角 `Code → Download ZIP` 解压为 `mad-story/`，放入你所用 AI 客户端的 Skills 目录；或直接从 [ClawHub (qomob/mad-story)](https://clawhub.ai/qomob/mad-story) 获取。
+- **方式 B（开发者命令行）**：
 
 ```bash
 git clone https://github.com/qomob/madstory.git ~/.agents/skills/mad-story
 ```
 
-也可以通过 [ClawHub (qomob/mad-story)](https://clawhub.ai/qomob/mad-story) 获取。`SKILL.md` 声明的适配宿主包括 Trae IDE、OpenClaw、Dify、Coze 与 Claude Desktop / MCP（不同宿主的加载路径与效果请以实际环境核验为准）。
+> 支持的常见宿主包括 Trae IDE、OpenClaw、Dify、Coze、Claude Desktop / MCP 等（不同客户端加载路径请以各自说明为准）。官方网站：[madstory.ai](https://madstory.ai/)。
 
-### 2. 触发词示例
+### 第二步：直接复制这句话试试
 
-在已加载该 Skill 的 AI 助手中直接输入任务描述即可触发，例如：
-`影视分镜`、`分镜设计`、`电影分镜`、`广告分镜`、`电商视频`、`UGC广告`、`品牌短片`、`多镜头叙事`、`一镜到底`、`爆款复刻`、`短剧创作`、`Seedance`、`Seedream`、`智能编辑`、`白模预演`、`时间戳控制`。
+打开装好 MadStory 的 AI 对话框，直接发一句自然的话：
 
-### 3. 本地完整性校验
+> **你输入**：`帮我做一个雨夜赛博武士 30 秒电影感短片分镜，用 Seedance 2.5`
 
-仓库提供零第三方依赖的 Python 3 标准库静态校验测试，用于验证 `SKILL.md` frontmatter、索引文件存在性、JSON/HTML 模板与 Markdown 相对链接：
+**MadStory 会这样带你走完**：
+1. 先确认你要拍的类型（如“电影感品牌短片”）和目标时长（30 秒），并提醒不要把过多剧情硬塞进单镜头。
+2. 依次带你选定主角动作、三段式节奏、景别构图，并在确定**角色走位与表演情绪**后暂停一次让你确认，再定运镜与光影声音。
+3. 最后直接给你一段**复制到 Seedance 就能跑的成品提示词**：
 
-```bash
-python3 -m unittest discover -s tests -v
-```
-
----
-
-## AI 模型真实限制与反馈回路
-
-> 完整对比见 [SKILL.md](SKILL.md) 与 [seedance_25_rules.md](references/seedance_25_rules.md)。
-
-| 限制 | Seedance 2.0 表现 | Seedance 2.5 改善 | 应对建议 |
-|------|------------------|------------------|----------|
-| **时长衰减** | 8–12s 后质量下降，15s 末段纹理易崩坏 | 30s 保持较高一致性 | 2.5 可用 30s；2.0 优先 ≤10s |
-| **复杂动作** | 多步骤动作易变形 | 解锁长尾复杂物理交互 | 2.0 用“慢”“稳定”修饰并借剪辑绕开 |
-| **跨镜头一致** | 依赖抽卡 | 切镜一致性显著提升 | 2.0 仍需多次生成筛选 |
-| **Motion Strength** | ≥6 易触发变形 | 仍需谨慎控制 | 从 2–3 起步，稳定后再上调 |
-| **Negative 响应** | `no xxx` 约束不稳定 | “禁止……”表述响应更佳 | 结合 `DEFECT_LOG` 持续追加防护 |
-| **多语种 / 多人** | 易串脸、发音不准 | 支持 10+ 语种与多人参考 | 多人/多语种场景优先使用 2.5 |
-
-```text
-Phase 7 输出提示词 → 用户生成视频 → 观察结果 → 填写 DEFECT_LOG → 下次自动增强 Negative Prompt 与 KNOWN_RISKS
-```
-
----
-
-## 输出示例
+> **可直接复制使用的正向提示词（Seedance 2.5 四段式）**
+>
+> 【素材描述】@图片1 锁定主角面部特征。【一句话概述】雨夜赛博武士穿行霓虹街道，侧面跟拍，电影感红蓝对比色调。【具体情节描述】0-10s 武士从巷口缓步走出，霓虹光斑在积水倒影中闪烁；10-20s 侧跟拍，武士拔刀转身，雨丝被刀锋切开；20-30s 收刀入鞘，镜头拉远揭示赛博城市全景。【全局补充】机位保持侧面平移跟拍；环境为雨夜霓虹街道，湿润反光质感；整体低频电子音效+雨声；电影感红蓝对比色调。禁止生成字幕、禁止生成 BGM、禁止物体融化。
 
 <details>
-<summary>点击展开：视频模式（Seedance 2.5）与图片模式（Seedream 4.5）输出示例</summary>
+<summary>查看完整结构化输出示例（含视频 JSON 字段与 Seedream 图片模式）</summary>
 
-### 视频模式（Seedance 2.5）
+#### 视频模式（Seedance 2.5）
 ```json
 {
   "ENGINE_VERSION": "Seedance 2.5",
@@ -137,7 +64,7 @@ Phase 7 输出提示词 → 用户生成视频 → 观察结果 → 填写 DEFEC
 }
 ```
 
-### 图片模式（Seedream 4.5）
+#### 图片模式（Seedream 4.5）
 ```json
 {
   "IMAGE_PROMPT": "一个穿着华丽服装的女孩，撑着遮阳伞走在林荫道上，莫奈油画风格",
@@ -151,48 +78,84 @@ Phase 7 输出提示词 → 用户生成视频 → 观察结果 → 填写 DEFEC
 
 ---
 
-## 目录结构
+## 按你想拍什么来选（11 种创作模式）
+
+不用记专业名词，按自己的目标直接跟 AI 说就行：
+
+| 我想做什么 | 可以这样跟 MadStory 说 | 对应模式与适用范围 |
+|---|---|---|
+| 只有一句灵感，想让 AI 帮我全权规划 | “用 Agent 模式帮我从零出片” | **Agent 模式**（自动拆解并规划） |
+| 拍脑洞概念片、多种视觉风格对比 | “先帮我发散几个电影感创意方向” | **电影创意探索**（多方案优选） |
+| 拍商品主图动效、详情页展示 | “帮我做一个护肤品玻璃瓶电商展示视频” | **电商产品**（保护商标与产品不变形） |
+| 拍口播、种草、信息流真人口播广告 | “做一个口红测评的 UGC 种草短视频” | **UGC 原生广告**（注重人脸与手势自然） |
+| 拍品牌故事片或产品发布预告片 | “帮我拍一条 30 秒品牌发布短片” | **电影感品牌短片** |
+| 拍多镜头完整故事或 1–3 分钟长片 | “帮我设计一个 60 秒多镜头叙事分镜” | **多镜头叙事**（2.5 支持超长 180s / 延长 60s） |
+| 拍空间巡游、从室内穿到室外的连续镜头 | “用一个一镜到底镜头带看整个咖啡馆” | **一镜到底**（2–10 张参考图空间衔接） |
+| 照着爆款参考视频翻拍或换主角 | “参考这段视频的运镜节奏，把主角换成……” | **爆款复刻**（支持绿幕与 BGM 分离） |
+| 写 AI 短剧、漫剧或小说改编分集 | “把这段小说拆成 3 集竖屏 AI 短剧分镜” | **短剧创作**（含人设卡、跨集一致与多语种） |
+| 修改已经生成好的视频某一部分 | “把这段视频背景里的路人擦掉 / 换天气” | **智能编辑** ⭐（仅 Seedance 2.5） |
+| 把 Maya/Blender 白模动画渲染成电影画面 | “帮我把这个白模走位视频渲染成实拍质感” | **白模预演** ⭐（仅 Seedance 2.5） |
+| 生成高质感海报、带文字或透明底图片 | “用 Seedream 5.0 Pro 生成带中文标题的海报” | **图片模式**（Seedream 4.0–5.0 Pro） |
+
+> ⭐ 标注为 Seedance 2.5 专属能力；如果为了省积分降级到 2.0，MadStory 会自动提示哪些能力不可用。详细规则见 [modes_detail.md](references/modes_detail.md)。
+
+---
+
+## 用前小贴士（诚实说明模型边界）
+
+AI 视频模型并非万能，MadStory 会在输出里主动提醒风险（标注 `[模型可执行]` 与 `[导演参考]`），建议记住这 4 条实用经验：
+
+1. **预算敏感可切 2.0，复杂场景优先 2.5**：Seedance 2.5 支持 30 秒单段、复杂动作、多人同框和 10+ 语种口型；降级到 2.0 建议单镜头控制在 10 秒以内，避免复杂打斗或多人同框。
+2. **动态强度别上来就拉满**：`Motion Strength` 建议从 `2–3` 起步，确认人物和物体不变形后再微调（≥6 容易出现画面融化）。
+3. **跨平台使用需微调参数**：Runway / Kling / Sora 可直接借用 MadStory 给出的画面与运镜描述，但具体权重值和负面词语法需按各平台要求自行调整。
+4. **越用越准的小技巧**：生成出来的视频如果出现人脸漂移或标签模糊，直接把问题回告给 MadStory（它会记入 `DEFECT_LOG`），下一次会自动在提示词里为你加上针对性防护。
+
+---
+
+## 开发者与完整资料
+
+<details>
+<summary>展开查看：8 阶段导演工作流、仓库目录结构与本地校验命令</summary>
+
+### 8 阶段推导工作流（Phase 0–7 + 3.5）
+
+1. **Phase 0（意图澄清）** → 确认创作模式、参考素材策略与时长是否够用。
+2. **Phase 1–3（创意、节奏与构图）** → 锁定主体动作、时间轴/剪辑方式（L-Cut / J-Cut / Match Cut）与画幅景别。
+3. **Phase 3.5（表演与调度，确认节点）** → 设定走位（Blocking）、视线匹配、反应镜头与潜台词，经你确认后再定镜头。
+4. **Phase 4–6（运镜、光影与声音）** → 确定主运镜、动态强度、布光风格与声音层次（Diegetic / Non-Diegetic）。
+5. **Phase 7（最终合成）** → 输出 4 段式提示词、`ENGINE_VERSION`、`NEGATIVE_PROMPT`、`TIMESTAMP_CONTROL`、`KNOWN_RISKS` 与 `DEFECT_LOG` 模板。
+
+详见 [SKILL.md](SKILL.md)、[phases_detail.md](references/phases_detail.md)、[seedance_25_rules.md](references/seedance_25_rules.md)、[seedream_4x_rules.md](references/seedream_4x_rules.md) 与 [pre_flight_checklist.md](references/pre_flight_checklist.md)。
+
+### 仓库目录结构
 
 ```text
 mad-story/
-├── SKILL.md                          # 技能定义 v3.8.0（Layer 0）
+├── SKILL.md                          # 技能主定义 v3.8.0
 ├── README.md / README_EN.md          # 中英文文档
 ├── CHANGELOG.md                      # 版本变更记录
 ├── CONTRIBUTING.md                   # 贡献指南
-├── SECURITY.md                       # 安全报告规范
-├── PRIVACY.md                        # 隐私与数据处理说明
-├── CODE_OF_CONDUCT.md                # 行为准则
-├── .github/
-│   ├── workflows/ci.yml              # GitHub Actions 静态完整性校验
-│   ├── ISSUE_TEMPLATE/               # Bug 与功能建议模板
-│   └── pull_request_template.md      # PR 自查模板
-├── references/
-│   ├── seedance_25_rules.md          # Seedance 2.5 完整规则（默认基准）
-│   ├── seedance_v2_rules.md          # Seedance 2.0 降级规则
-│   ├── seedream_4x_rules.md          # Seedream 4.x–5.0 Pro 图片规范
-│   ├── modes_detail.md               # 11 种模式详述 + Tournament Rubric
-│   ├── phases_detail.md              # Phase 0–7 (+3.5) 推导指引
-│   ├── prompt_engineering.md         # 4 段式主公式与专项公式索引
-│   ├── terminology.md                # 影视分镜术语库
-│   ├── pre_flight_checklist.md       # 导演级预检与 8 维度元反思清单
-│   ├── short_drama_consistency.md    # 短剧全流程一致性管控（Stage A–H）
-│   ├── short_drama_genres.md         # 短剧 6 大题材模板
-│   └── examples/                     # 创意短片 / 多镜头 / 短剧示例
+├── SECURITY.md / PRIVACY.md          # 安全与隐私说明
+├── CODE_OF_CONDUCT.md                # 社区行为准则
+├── .github/                          # CI 工作流与 Issue/PR 模板
+├── references/                       # 规则库、模式、阶段、术语、预检清单与示例
 ├── assets/
 │   ├── social-preview.png            # 仓库封面海报（1280×640，右下角含 QOMOB Logo）
 │   ├── cheat_sheet.json              # 参数速查单一数据源
 │   ├── storyboard_template.html      # 分镜预览 HTML 模板
-│   └── brand/                        # QOMOB.AI 官方原始标识
-└── tests/
-    └── test_skill_integrity.py       # 技能结构、JSON 与链接回归测试
+│   └── brand/qomob-logo.png          # QOMOB.AI 官方原始标识
+└── tests/test_skill_integrity.py     # 技能完整性与链接回归测试
 ```
 
----
+### 本地完整性测试
 
-## 隐私、安全与治理
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-- 本仓库为纯文本指令与参考资产包，不运行后台服务，也不采集或上传任何遥测数据；你在对话中输入的剧本、素材与提示词由你所选用的 AI 宿主与外部生成平台按其各自政策处理。详见 [PRIVACY.md](PRIVACY.md)。
-- 漏洞与敏感问题请遵循 [SECURITY.md](SECURITY.md) 私密反馈；参与贡献与社区协作请查看 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+</details>
+
+- **更多文档**：[更新日志](CHANGELOG.md) · [隐私说明](PRIVACY.md)（纯静态本地指令包，不收集或上传用户数据）· [安全政策](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
 - **许可说明**：[SKILL.md](SKILL.md) 声明 `license: MIT`（详见 [MIT License](https://opensource.org/licenses/MIT)），仓库根目录独立的 `LICENSE` 文件待仓库所有者确认后补齐；品牌标识版权归属相应权利方，不随开源协议自动授予商标使用权。
 
 ---
