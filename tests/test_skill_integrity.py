@@ -1,6 +1,7 @@
 import json
 import posixpath
 import re
+import struct
 import unittest
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
@@ -95,8 +96,15 @@ class MadStoryIntegrityTests(unittest.TestCase):
         self.assertIn("<!DOCTYPE html>", html)
         self.assertIn("</html>", html)
 
-        for logo in ("assets/brand/qomob-logo.png", "assets/brand/skillbuddy-logo.png"):
-            self.assertTrue((ROOT / logo).is_file(), f"Missing brand asset: {logo}")
+        self.assertTrue((ROOT / "assets/brand/qomob-logo.png").is_file(), "Missing QOMOB brand logo")
+        self.assertFalse((ROOT / "assets/brand/skillbuddy-logo.png").exists(), "SkillBuddy logo should not be bundled")
+
+        cover_path = ROOT / "assets/social-preview.png"
+        self.assertTrue(cover_path.is_file(), "Missing cover image: assets/social-preview.png")
+        cover_bytes = cover_path.read_bytes()
+        self.assertTrue(cover_bytes.startswith(b"\x89PNG\r\n\x1a\n"))
+        width, height = struct.unpack(">II", cover_bytes[16:24])
+        self.assertEqual((width, height), (1280, 640))
 
     def test_bilingual_readmes_and_governance_exist(self):
         for rel in (

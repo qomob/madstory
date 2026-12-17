@@ -5,6 +5,8 @@
 [![Version: 3.8.0](https://img.shields.io/badge/Version-3.8.0-green.svg)](https://clawhub.ai/qomob/mad-story)
 [![Author: QOMOB.AI](https://img.shields.io/badge/Author-QOMOB.AI-blue)](https://qomob.ai)
 
+![MadStory Cover](assets/social-preview.png)
+
 **MadStory** is a cinema-grade storyboard design Agent Skill for multimodal video and image generation. Through progressive rule loading and an 8-phase director workflow (Phase 0–7 including Phase 3.5 performance blocking), it turns a rough creative idea into structured prompts covering composition, camera movement, lighting, acting direction, sound design, and negative constraints.
 
 - **Native video engines**: Seedance 2.5 (default baseline) / Seedance 2.0 (cost-sensitive fallback)
@@ -118,9 +120,10 @@ mad-story/
 │   └── pull_request_template.md      # PR review checklist
 ├── references/                       # Rules, modes, phases, terminology, examples
 ├── assets/
+│   ├── social-preview.png            # Repository cover poster (1280x640, QOMOB logo at bottom-right)
 │   ├── cheat_sheet.json              # Parameter lookup data source
 │   ├── storyboard_template.html      # HTML storyboard preview template
-│   └── brand/                        # QOMOB.AI & SkillBuddy original brand logos
+│   └── brand/                        # QOMOB.AI original brand logo
 └── tests/
     └── test_skill_integrity.py       # Skill structure, JSON, and link tests
 ```
@@ -137,21 +140,6 @@ mad-story/
 
 <p align="center">
   <img src="assets/brand/qomob-logo.png" alt="Developed by QOMOB.AI" width="160">
-  <img src="assets/brand/skillbuddy-logo.png" alt="Built with SkillBuddy" width="100">
 </p>
 
-<p align="center"><strong>MadStory v3.8.0</strong> · Developed by <a href="https://qomob.ai">QOMOB.AI</a> · Built with <a href="https://skillbuddy.dev">SkillBuddy</a> · <a href="https://madstory.ai/">madstory.ai</a></p>
-
-<!-- skillbuddy-community:start -->
-
-## Join the SkillBuddy community
-
-Connect with AI Skill developers, open-source maintainers and Agent users to discuss Skill development, engineering validation and GitHub releases.
-
-<p align="center">
-  <img src="https://skillbuddy.dev/assets/community-qr.png" alt="SkillBuddy community QR code" width="220">
-</p>
-
-<p align="center">Scan to join the SkillBuddy community · <a href="https://skillbuddy.dev">Official website</a></p>
-
-<!-- skillbuddy-community:end -->
+<p align="center"><strong>MadStory v3.8.0</strong> · Developed by <a href="https://qomob.ai">QOMOB.AI</a> · <a href="https://madstory.ai/">madstory.ai</a></p>

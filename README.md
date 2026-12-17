@@ -5,6 +5,8 @@
 [![Version: 3.8.0](https://img.shields.io/badge/Version-3.8.0-green.svg)](https://clawhub.ai/qomob/mad-story)
 [![Author: QOMOB.AI](https://img.shields.io/badge/Author-QOMOB.AI-blue)](https://qomob.ai)
 
+![MadStory Cover](assets/social-preview.png)
+
 **MadStory** 是一款面向多模态 AI 视频与图像创作的电影级影视分镜设计 Skill。它通过分层加载规则与 8 阶段专业导演推导流程（Phase 0–7 含 Phase 3.5 表演调度），将模糊的创意构思逐步转化为包含构图、运镜、光影、表演调度、声音设计与负向约束的完整分镜提示词。
 
 - **原生视频引擎**: Seedance 2.5（默认基准）/ Seedance 2.0（成本降级备选）
@@ -177,9 +179,10 @@ mad-story/
 │   ├── short_drama_genres.md         # 短剧 6 大题材模板
 │   └── examples/                     # 创意短片 / 多镜头 / 短剧示例
 ├── assets/
+│   ├── social-preview.png            # 仓库封面海报（1280×640，右下角含 QOMOB Logo）
 │   ├── cheat_sheet.json              # 参数速查单一数据源
 │   ├── storyboard_template.html      # 分镜预览 HTML 模板
-│   └── brand/                        # QOMOB.AI & SkillBuddy 官方原始标识
+│   └── brand/                        # QOMOB.AI 官方原始标识
 └── tests/
     └── test_skill_integrity.py       # 技能结构、JSON 与链接回归测试
 ```
@@ -196,21 +199,6 @@ mad-story/
 
 <p align="center">
   <img src="assets/brand/qomob-logo.png" alt="Developed by QOMOB.AI" width="160">
-  <img src="assets/brand/skillbuddy-logo.png" alt="Built with SkillBuddy" width="100">
 </p>
 
-<p align="center"><strong>MadStory v3.8.0</strong> · Developed by <a href="https://qomob.ai">QOMOB.AI</a> · Built with <a href="https://skillbuddy.dev">SkillBuddy</a> · <a href="https://madstory.ai/">madstory.ai</a></p>
-
-<!-- skillbuddy-community:start -->
-
-## 加入 SkillBuddy 社群
-
-欢迎 AI Skill 开发者、开源项目维护者和 Agent 用户加入 SkillBuddy 社群，交流专业 Skill 开发、工程化验收、GitHub 开源发布与使用经验。
-
-<p align="center">
-  <img src="https://skillbuddy.dev/assets/community-qr.png" alt="SkillBuddy 社群二维码" width="220">
-</p>
-
-<p align="center">扫码加入 SkillBuddy 社群 · <a href="https://skillbuddy.dev">官方网站</a></p>
-
-<!-- skillbuddy-community:end -->
+<p align="center"><strong>MadStory v3.8.0</strong> · Developed by <a href="https://qomob.ai">QOMOB.AI</a> · <a href="https://madstory.ai/">madstory.ai</a></p>
